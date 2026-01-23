@@ -21,7 +21,16 @@ public class Browser {
 				options.addArguments("--disable-gpu");
 				options.addArguments("--remote-debugging-port=9222");
 
-				options.setBinary("C:\\Users\\User\\AppData\\Local\\Yandex\\YandexBrowser\\Application\\browser.exe");
+				String yandexPath = System.getenv("YANDEX_BROWSER_PATH");
+				if (yandexPath == null || yandexPath.isEmpty()) {
+					throw new IllegalStateException(
+							"Переменная окружения YANDEX_BROWSER_PATH не установлена. " +
+									"Установите её в путь к Яндекс.Браузеру (например: " +
+									"C:\\Users\\User\\AppData\\Local\\Yandex\\YandexBrowser\\Application\\browser.exe)"
+					);
+				}
+
+				options.setBinary(yandexPath);
 				return new ChromeDriver(options);
 			default:
 				throw new IllegalArgumentException("Не поддерживаемый браузер: " + browserName);

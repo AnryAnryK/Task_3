@@ -6,9 +6,6 @@ import org.openqa.selenium.WebElement;
 
 public class MainPageOrderFeed {
 
-	WebDriver driver;
-	WebElement element;
-
 	// Главная страница Заказа
 	// Локатор Списка заказов (локатор 1-го заказа) из раздела "Лента Заказов" Главной страницы
 	private final By locatorFirstOrderFromLentaOrdersButton  = By.xpath("(.//*[@class='OrderFeed_list__OLh59'])[1]");

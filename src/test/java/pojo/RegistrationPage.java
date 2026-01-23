@@ -8,7 +8,6 @@ import org.openqa.selenium.WebElement;
 public class RegistrationPage {
 
 	WebDriver driver;
-	WebElement element;
 
 //Страница Формы регистрации - сюда попадают через Страницу https://stellarburgers.education-services.ru/login авторизации/входа (ввода Email и Пароль)  через кнопку "Вы — новый пользователь?" - "Зарегистрироваться"
 

@@ -1,6 +1,11 @@
 package api;
 
+import com.github.javafaker.Faker;
 import io.qameta.allure.Step;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -10,15 +15,31 @@ public class MetaDataUserApi {
 	String email;
 	String password;
 	String name;
-
 	String accessToken;
 
-	public static MetaDataUserApi defaultUserUi1() {
-		return new MetaDataUserApi("uiemail1138@mail.com", "uiemail1138@mail", "uiemail1138");  // не забывайте менять эти данные чтобы тесты НЕ падали !
+	static Faker faker = new Faker();
+
+
+	@AfterEach
+	public void cleanUpUser() {
+		if (accessToken != null) {
+			{
+				given()
+						.header("Content-type", "application/json")
+						.header("Authorization", accessToken)
+						.log().all()
+						.when()
+						.delete("https://stellarburgers.education-services.ru/api/auth/user")
+						.then()
+						.statusCode(202)
+						.log().all()
+						.assertThat().body("success", equalTo(true));
+			}
+		}
 	}
 
 	public static MetaDataUserApi defaulUserUi1WithIncorrectPassword() {
-		return new MetaDataUserApi("incorrectuiemail1138@mail.com", "u", "incorrectuiemail1138");  // не забывайте менять эти данные чтобы тесты НЕ падали !
+		return new MetaDataUserApi("incorrectuiemail1138@mail.com", "u", "incorrectuiemail1138");
 	}
 
 	public MetaDataUserApi(String email, String password, String name) {
@@ -28,7 +49,14 @@ public class MetaDataUserApi {
 	}
 
 	public MetaDataUserApi() {
+		this.email = faker.internet().emailAddress();
+		this.password = faker.internet().password();
+		this.name = faker.name().fullName();
 	}
+
+	public MetaDataUserApi asMetaDataUserApi() {
+		return new MetaDataUserApi(email, password, name);
+	};
 
 	public String getEmail() {
 		return email;
@@ -69,7 +97,7 @@ public class MetaDataUserApi {
 				given()
 						.header("Content-type", "application/json")
 						.log().all()
-						.body("{\"email\":\"" + metaDataUserApi.email + "\", \"password\":\"" + metaDataUserApi.password + "\", \"name\":\"" + metaDataUserApi.name + "\"}")
+						.body(metaDataUserApi)
 						.when()
 						.post("https://stellarburgers.education-services.ru/api/auth/register")
 						.then()
@@ -87,7 +115,7 @@ public class MetaDataUserApi {
 				given()
 						.header("Content-type", "application/json")
 						.log().all()
-						.body("{\"email\":\"" + metaDataUserApi.email + "\", \"password\":\"" + metaDataUserApi.password + "\", \"name\":\"" + metaDataUserApi.name + "\"}")
+						.body(metaDataUserApi)
 						.when()
 						.post("https://stellarburgers.education-services.ru/api/auth/register")
 						.then()

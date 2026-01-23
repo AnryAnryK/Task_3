@@ -8,9 +8,6 @@ import org.openqa.selenium.WebElement;
 public class PasswordRecoveryPage {
 
 	WebDriver driver;
-	WebElement element;
-
-	String email;
 
 //Страница Формы восстановления пароля
 	//Локатор строки "Email"
@@ -21,8 +18,6 @@ public class PasswordRecoveryPage {
 
 	//Локатор строки "Введите код из письма"
 	private final By locatorEnterCodeFromLetter = By.xpath(".//*[text()='Введите код из письма']");
-	//private final By locatorEnterCodeFromLetter = By.xpath(".//*[@class='input pr-6 pl-6 input_type_text input_size_default']");
-
 
 
 	public PasswordRecoveryPage(WebDriver driver) {

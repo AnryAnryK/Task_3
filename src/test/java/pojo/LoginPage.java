@@ -1,13 +1,15 @@
 package pojo;
 
+import api.MetaDataUserApi;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-public class LoginPage {
+public class LoginPage extends MetaDataUserApi {
 	WebDriver driver;
-	WebElement element;
+
+	MetaDataUserApi createUserFromApi = new MetaDataUserApi();
 
 	private final String email1 = "uiemail1127@mail.com";
 	private final String password1 = "uiemail1127@mail";
@@ -23,7 +25,6 @@ public class LoginPage {
 
 	//Локатор кнопки "Войти" на Странице авторизации/входа
 	public final By locatorEnterField = By.xpath(".//*[text()='Войти']");
-	//public final By locatorEnterField = By.xpath(".//*[@class='button_button__33qZ0 button_button_type_primary__1O7Bx button_button_size_medium__3zxIa']");
 
 	//Локатор href "Зарегистрироваться" на Странице авторизации/входа
 	private final By locatorRegistrationField = By.xpath("(.//*[@class='Auth_link__1fOlj'])[1]");
@@ -39,11 +40,13 @@ public class LoginPage {
 	@Step("кликнуть по полю Email")
 	public void setEmail() {
 		driver.findElement(locatorEmailField).sendKeys(email1);
+//		driver.findElement(locatorEmailField).sendKeys(createUserFromApi.getEmail());
 	}
 
 	@Step("кликнуть по полю Пароль")
 	public void setPassword() {
 		driver.findElement(locatorPasswordField).sendKeys(password1);
+//		driver.findElement(locatorPasswordField).sendKeys(createUserFromApi.getPassword());
 	}
 
 	@Step("кликнуть по полю Войти")

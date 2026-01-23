@@ -1,78 +1,32 @@
+import api.MetaDataUserApi;
 import io.qameta.allure.Description;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.AfterEach;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pojo.*;
 
 import java.time.Duration;
 
-import static java.lang.Thread.sleep;
-import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class MainPageTest {
-
-	WebDriver driver;
-	WebElement element;
-
-	@BeforeEach
-	public void setUp() throws InterruptedException {
-
-//		String browserName = System.getProperty("browser", "yandex");   //эта конструкция не работает, поэтому использую другую в строках 37 и 38
-
-		Browser browser = new Browser();
-//		driver = browser.getWebDriver(browserName);
-
-//		driver = browser.getWebDriver("chrome"); //для запуска тестов в Хром.Браузере
-		driver = browser.getWebDriver("yandex"); //для запуска тестов в Яндекс.Браузере
-
-		driver.manage().window().maximize(); // у меня эта конструкция работает, но бывает, что падает, поэтому вместо этого со 100% работоспособностью можно использовать вариант ниже со строки 43 по 50 включительно
-
-//      Безопасное управление окном
-//		try {
-//			driver.manage().window().maximize();
-//		} catch (Exception e) {
-//			// Игнорируем ошибку maximize, продолжаем тест
-//			System.out.println("Maximize failed: " + e.getMessage());
-//		}
-//
-//		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-
-		driver.get("https://stellarburgers.education-services.ru/");
-	}
-
-	@AfterEach
-	public void tearDown() {
-		driver.quit();
-	}
-
+public class MainPageTest extends BaseTest {
 
 	@Test
 	@Description("вход через кнопку Личный кабинет")
 	public void logInButtonPersonalCabinetPositive() throws InterruptedException {
+
 		MainPageConstructor mainPageConstructor = new MainPageConstructor(driver);
 		mainPageConstructor.PersonalCabinet();
 
 		LoginPage loginPage = new LoginPage(driver);
-		loginPage.logInVoid("uiemail1127@mail.com", "uiemail1127@mail");
 
-		WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.locatorPlaceAnOrderButton));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
+		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
 
-		String actualResult = driver.findElement(mainPageConstructor.locatorPlaceAnOrderButton).getText();
-		assertEquals("Оформить заказ", actualResult);
+		mainPageConstructor.checkVisibilityPlaceOrderButton();
 	}
 
 	@Test
@@ -83,13 +37,11 @@ public class MainPageTest {
 		mainPageConstructor.clickButtonEnterToAccount();
 
 		LoginPage loginPage = new LoginPage(driver);
-		loginPage.logInVoid("uiemail1127@mail.com", "uiemail1127@mail");
 
-		WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.locatorPlaceAnOrderButton));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
-		String actualResult = driver.findElement(mainPageConstructor.locatorPlaceAnOrderButton).getText();
-		assertEquals("Оформить заказ", actualResult);
+		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
+		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
+
+		mainPageConstructor.checkVisibilityPlaceOrderButton();
 	}
 
 	@Test
@@ -104,13 +56,10 @@ public class MainPageTest {
 		RegistrationPage registrationPage = new RegistrationPage(driver);
 		registrationPage.clickButtonEnterFromRegistrationForm();
 
-		loginPage.logInVoid("uiemail1127@mail.com", "uiemail1127@mail");
+		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
+		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
 
-		WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.locatorPlaceAnOrderButton));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
-		String actualResult = driver.findElement(mainPageConstructor.locatorPlaceAnOrderButton).getText();
-		assertEquals("Оформить заказ", actualResult);
+		mainPageConstructor.checkVisibilityPlaceOrderButton();
 	}
 
 	@Test
@@ -128,6 +77,7 @@ public class MainPageTest {
 
 		String actualResult = new WebDriverWait(driver, Duration.ofSeconds(10))
 				.until(ExpectedConditions.visibilityOfElementLocated(passwordRecoveryPage.enterCodeFromLetter())).getText();
+
 		assertEquals("Введите код из письма", actualResult);
 	}
 
@@ -138,13 +88,11 @@ public class MainPageTest {
 		mainPageConstructor.PersonalCabinet();
 
 		LoginPage loginPage = new LoginPage(driver);
-		loginPage.logInVoid("uiemail1127@mail.com", "uiemail1127@mail");
 
-		WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.locatorPlaceAnOrderButton));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
-		String actualResult = driver.findElement(mainPageConstructor.locatorPlaceAnOrderButton).getText();
-		assertEquals("Оформить заказ", actualResult);
+		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
+		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
+
+		mainPageConstructor.checkVisibilityPlaceOrderButton();
 
 		mainPageConstructor.clickConstructorButton();
 		String actualResult2 = driver.findElement(mainPageConstructor.buildBurgerButton()).getText();
@@ -158,13 +106,10 @@ public class MainPageTest {
 		mainPageConstructor.PersonalCabinet();
 
 		LoginPage loginPage = new LoginPage(driver);
-		loginPage.logInVoid("uiemail1127@mail.com", "uiemail1127@mail");
+		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
+		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
 
-		WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.locatorPlaceAnOrderButton));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
-		String actualResult = driver.findElement(mainPageConstructor.locatorPlaceAnOrderButton).getText();
-		assertEquals("Оформить заказ", actualResult);
+		mainPageConstructor.checkVisibilityPlaceOrderButton();
 
 		mainPageConstructor.clickLogotypeButton();
 		String actualResult2 = driver.findElement(mainPageConstructor.buildBurgerButton()).getText();
@@ -180,13 +125,10 @@ public class MainPageTest {
 		mainPageConstructor.PersonalCabinet();
 
 		LoginPage loginPage = new LoginPage(driver);
-		loginPage.logInVoid("uiemail1127@mail.com", "uiemail1127@mail");
+		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
+		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
 
-		WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.locatorPlaceAnOrderButton));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
-		String actualResult = driver.findElement(mainPageConstructor.locatorPlaceAnOrderButton).getText();
-		assertEquals("Оформить заказ", actualResult);
+		mainPageConstructor.checkVisibilityPlaceOrderButton();
 
 		mainPageConstructor.PersonalCabinet();
 
@@ -213,10 +155,14 @@ public class MainPageTest {
 		mainPageConstructor.clickSaucesButton();
 
 		WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.locatorSaucesButton));
+				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.clickSaucesButton()));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
-		String actualResult = driver.findElement(mainPageConstructor.locatorSaucesButton).getText();
+
+		String actualResult = driver.findElement(mainPageConstructor.clickSaucesButton()).getText();
 		assertEquals("Соусы", actualResult);
+
+		boolean actualResult2 = driver.findElement(mainPageConstructor.checkLocatorBunsSaucesToppingsButtons()).isEnabled();
+		assertTrue(actualResult2);
 	}
 
 	@Test
@@ -226,10 +172,14 @@ public class MainPageTest {
 		mainPageConstructor.clickToppingsButton();
 
 		WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.locatorToppingsButton));
+				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.clickToppingsButton()));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
-		String actualResult = driver.findElement(mainPageConstructor.locatorToppingsButton).getText();
+
+		String actualResult = driver.findElement(mainPageConstructor.clickToppingsButton()).getText();
 		assertEquals("Начинки", actualResult);
+
+		boolean actualResult2 = driver.findElement(mainPageConstructor.checkLocatorBunsSaucesToppingsButtons()).isEnabled();
+		assertTrue(actualResult2);
 	}
 
 	@Test
@@ -240,9 +190,13 @@ public class MainPageTest {
 		mainPageConstructor.clickBunsButton();
 
 		WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.locatorBunsButton));
+				.until(ExpectedConditions.visibilityOfElementLocated(mainPageConstructor.clickBunsButton()));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
-		String actualResult = driver.findElement(mainPageConstructor.locatorBunsButton).getText();
+
+		String actualResult = driver.findElement(mainPageConstructor.clickBunsButton()).getText();
 		assertEquals("Булки", actualResult);
+
+		boolean actualResult2 = driver.findElement(mainPageConstructor.checkLocatorBunsSaucesToppingsButtons()).isEnabled();
+		assertTrue(actualResult2);
 	}
 }
