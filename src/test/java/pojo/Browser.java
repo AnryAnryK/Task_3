@@ -1,4 +1,5 @@
 package pojo;
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -10,10 +11,11 @@ public class Browser {
 
 		switch (browserName.toLowerCase()) {
 			case "chrome":
-				System.setProperty("webdriver.chrome.driver", "src\\main\\resources\\chromedriver.exe");
+				System.setProperty("webdriver.chrome.driver", "src\\main\\resources\\chrome\\chromedriver.exe");
 				return new ChromeDriver();
-			case "yandex":
-				System.setProperty("webdriver.chrome.driver","src\\main\\resources\\chromedriver.exe");
+
+				case "yandex":
+				System.setProperty("webdriver.chrome.driver","src\\main\\resources\\yandex\\chromedriver.exe");
 				ChromeOptions options = new ChromeOptions();
 				//таймауты и стабильность
 				options.addArguments("--no-sandbox");

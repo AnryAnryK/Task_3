@@ -24,7 +24,7 @@ public class LoginPage extends MetaDataUserApi {
 	private final By locatorPasswordField = By.xpath("(.//*[@class='text input__textfield text_type_main-default'])[2]");
 
 	//Локатор кнопки "Войти" на Странице авторизации/входа
-	public final By locatorEnterField = By.xpath(".//*[text()='Войти']");
+	private final By locatorEnterField = By.xpath(".//*[text()='Войти']");
 
 	//Локатор href "Зарегистрироваться" на Странице авторизации/входа
 	private final By locatorRegistrationField = By.xpath("(.//*[@class='Auth_link__1fOlj'])[1]");
@@ -50,8 +50,13 @@ public class LoginPage extends MetaDataUserApi {
 	}
 
 	@Step("кликнуть по полю Войти")
-	public void pushEnterButton() {
-		driver.findElement(locatorEnterField).click();
+	public By pushEnterButton() {
+		return locatorEnterField;
+	}
+
+	@Step("кликнуть по полю Войти")
+	public void clockEnterButton() {
+		driver.findElement(locatorEnterField).click();;
 	}
 
 	@Step("кликнуть по кнопке Зарегистрироваться")
@@ -68,6 +73,6 @@ public class LoginPage extends MetaDataUserApi {
 	public void logInVoid(String email1, String password1) {
 		setEmail();
 		setPassword();
-		pushEnterButton();
+		clockEnterButton();
 	}
 }

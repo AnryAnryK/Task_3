@@ -1,4 +1,3 @@
-import api.MetaDataUserApi;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.JavascriptExecutor;
@@ -22,10 +21,7 @@ public class MainPageTest extends BaseTest {
 		mainPageConstructor.PersonalCabinet();
 
 		LoginPage loginPage = new LoginPage(driver);
-
-		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
-		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
-
+		loginPage.logInVoid(testEmail, testPassword);
 		mainPageConstructor.checkVisibilityPlaceOrderButton();
 	}
 
@@ -37,10 +33,7 @@ public class MainPageTest extends BaseTest {
 		mainPageConstructor.clickButtonEnterToAccount();
 
 		LoginPage loginPage = new LoginPage(driver);
-
-		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
-		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
-
+		loginPage.logInVoid(testEmail, testPassword);
 		mainPageConstructor.checkVisibilityPlaceOrderButton();
 	}
 
@@ -56,9 +49,7 @@ public class MainPageTest extends BaseTest {
 		RegistrationPage registrationPage = new RegistrationPage(driver);
 		registrationPage.clickButtonEnterFromRegistrationForm();
 
-		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
-		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
-
+		loginPage.logInVoid(testEmail, testPassword);
 		mainPageConstructor.checkVisibilityPlaceOrderButton();
 	}
 
@@ -88,10 +79,7 @@ public class MainPageTest extends BaseTest {
 		mainPageConstructor.PersonalCabinet();
 
 		LoginPage loginPage = new LoginPage(driver);
-
-		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
-		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
-
+		loginPage.logInVoid(testEmail, testPassword);
 		mainPageConstructor.checkVisibilityPlaceOrderButton();
 
 		mainPageConstructor.clickConstructorButton();
@@ -106,9 +94,7 @@ public class MainPageTest extends BaseTest {
 		mainPageConstructor.PersonalCabinet();
 
 		LoginPage loginPage = new LoginPage(driver);
-		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
-		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
-
+		loginPage.logInVoid(testEmail, testPassword);
 		mainPageConstructor.checkVisibilityPlaceOrderButton();
 
 		mainPageConstructor.clickLogotypeButton();
@@ -125,26 +111,24 @@ public class MainPageTest extends BaseTest {
 		mainPageConstructor.PersonalCabinet();
 
 		LoginPage loginPage = new LoginPage(driver);
-		MetaDataUserApi createUserFromApi = new MetaDataUserApi();
-		loginPage.logInVoid(createUserFromApi.getEmail(), createUserFromApi.getPassword());
-
+		loginPage.logInVoid(testEmail, testPassword);
 		mainPageConstructor.checkVisibilityPlaceOrderButton();
 
 		mainPageConstructor.PersonalCabinet();
 
 		PersonalAccount personalAccount = new PersonalAccount(driver);
 		WebElement element2 = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(personalAccount.locatorExitButton));
+				.until(ExpectedConditions.visibilityOfElementLocated(personalAccount.clickLogOut()));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element2);
 
 		personalAccount.logOut();
 
 
 		WebElement element3 = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(loginPage.locatorEnterField));
+				.until(ExpectedConditions.visibilityOfElementLocated(loginPage.pushEnterButton()));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element3);
 
-		String actualResult2 = driver.findElement(loginPage.locatorEnterField).getText();
+		String actualResult2 = driver.findElement(loginPage.pushEnterButton()).getText();
 		assertEquals("Войти", actualResult2);
 	}
 
